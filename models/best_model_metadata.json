@@ -1,6 +1,6 @@
 {
     "selected_model": "XGBoost",
-    "mlflow_run_id": "3f700a1b4c8f488c8ee65d6afe53fb4c",
+    "mlflow_run_id": "7b34ed9cba134f4fbaa1766621582f5a",
     "model_file_path": "/content/predictive_maintenance_capstone/models/best_engine_model.pkl",
     "artifact_file_path": "/content/predictive_maintenance_capstone/artifacts/best_engine_model.pkl",
     "feature_columns": [
@@ -13,7 +13,7 @@
     ],
     "metrics": {
         "model_name": "XGBoost",
-        "mlflow_run_id": "3f700a1b4c8f488c8ee65d6afe53fb4c",
+        "mlflow_run_id": "7b34ed9cba134f4fbaa1766621582f5a",
         "cv_best_f1": 0.7649,
         "test_accuracy": 0.6642,
         "test_precision": 0.689,
