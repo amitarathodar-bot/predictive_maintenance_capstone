@@ -1,0 +1,26 @@
+{
+    "stage": "data_preparation",
+    "status": "SUCCESS",
+    "split_strategy": "stratified_80_20",
+    "random_state": 42,
+    "artifacts": {
+        "train_dataset": {
+            "path": "/content/predictive_maintenance_capstone/artifacts/train_engine_data.csv",
+            "rows": 15628,
+            "columns": 7,
+            "class_distribution": {
+                "1": 9854,
+                "0": 5774
+            }
+        },
+        "test_dataset": {
+            "path": "/content/predictive_maintenance_capstone/artifacts/test_engine_data.csv",
+            "rows": 3907,
+            "columns": 7,
+            "class_distribution": {
+                "1": 2463,
+                "0": 1444
+            }
+        }
+    }
+}

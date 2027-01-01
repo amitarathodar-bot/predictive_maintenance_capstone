@@ -1,0 +1,88 @@
+name: Predictive Maintenance End-to-End MLOps Pipeline
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'models/**'
+      - 'mlruns/**'
+      - '**.md'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  data-registration-and-prep:
+    name: 1. Data Registration & Preparation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Step 1 - Data Registration & Validation
+        run: python src/data_registration.py
+
+      - name: Step 2 - Data Cleaning & Stratified Train-Test Split
+        run: python src/data_preparation.py
+
+      - name: Upload Train/Test Splits as Workflow Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: engine-data-splits
+          path: artifacts/
+          retention-days: 7
+
+  model-building-and-commit:
+    name: 2. Model Building, Tuning & Auto-Commit to Main
+    runs-on: ubuntu-latest
+    needs: data-registration-and-prep
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Dependencies (including MLflow)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt mlflow
+
+      - name: Download Train/Test Splits Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: engine-data-splits
+          path: artifacts/
+
+      - name: Step 3 - Model Training, Hyperparameter Tuning & MLflow Tracking
+        run: python src/model_building.py
+
+      - name: Step 4 - Auto-Commit & Push Best Model to Main Branch
+        run: |
+          git config --local user.email "github-actions[bot]@https://github.com"
+          git config --local user.name "github-actions[bot]"
+          git add models/best_engine_model.pkl models/best_model_metadata.json data/dataset_registry.json
+          if git diff --staged --quiet; then
+            echo "No model updates to commit."
+          else
+            git commit -m "chore(mlops): update tuned best_engine_model.pkl [skip ci]"
+            git push origin main
+          fi
