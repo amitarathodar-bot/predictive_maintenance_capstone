@@ -1,7 +1,7 @@
 {
     "dataset_name": "engine_sensor_predictive_maintenance",
     "file_path": "/content/predictive_maintenance_capstone/data/engine_data.csv",
-    "registered_at": "2027-01-01T17:45:26.566455",
+    "registered_at": "2027-01-01T19:04:56.026737",
     "status": "VALIDATED",
     "num_rows": 19535,
     "num_columns": 7,
