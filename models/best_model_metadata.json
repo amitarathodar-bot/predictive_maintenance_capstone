@@ -1,8 +1,6 @@
 {
     "selected_model": "XGBoost",
-    "mlflow_run_id": "ada50103629f4e11b729edd4af7f56ae",
-    "model_file_path": "/content/predictive_maintenance_capstone/models/best_engine_model.pkl",
-    "artifact_file_path": "/content/predictive_maintenance_capstone/artifacts/best_engine_model.pkl",
+    "mlflow_run_id": "0e05f54545f4435ea630e4820337a57d",
     "feature_columns": [
         "Engine_RPM",
         "Lub_Oil_Pressure",
@@ -12,14 +10,10 @@
         "Coolant_Temperature"
     ],
     "metrics": {
-        "model_name": "XGBoost",
-        "mlflow_run_id": "ada50103629f4e11b729edd4af7f56ae",
-        "cv_best_f1": 0.7649,
-        "test_accuracy": 0.6642,
-        "test_precision": 0.689,
-        "test_recall": 0.8518,
-        "test_f1": 0.7618,
-        "test_roc_auc": 0.7008,
-        "class_0_recall": 0.3442
+        "test_accuracy": 0.6657,
+        "test_precision": 0.6902,
+        "test_recall": 0.8522,
+        "test_f1": 0.7627,
+        "test_roc_auc": 0.7014
     }
 }
